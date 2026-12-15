@@ -9,7 +9,6 @@ window.CP_LANG.id = {
 
   skip: "Langsung ke konten",
   "brand.name": "Kebijakan Korporat",
-  "user.name": "Admin HR",
   "doc.title": "{page} · Kebijakan Korporat",
 
   "nav.primary": "Navigasi utama",
@@ -26,11 +25,14 @@ window.CP_LANG.id = {
   "nav.hrContentTitle": "Berisi konten khusus HR (Regulasi Eksternal)",
   "nav.hrContentSr": " (berisi konten khusus HR)",
 
-  "role.viewAs": "Lihat sebagai",
-  "role.hr": "HR",
-  "role.employee": "Karyawan",
-  "role.hrLabel": "Departemen HR",
-  "role.employeeLabel": "Tampilan karyawan",
+  "acct.open": "Buka menu akun",
+  "acct.button": "Akun: {name}",
+  "acct.switch": "Ganti akun",
+  "acct.demo": "Demo",
+  "acct.note": "Ini akun contoh. Belum ada login sungguhan, jadi berganti akun hanya mengubah apa yang ditampilkan halaman ini.",
+  "acct.access.hr": "Akses HR: melihat semua dokumen, termasuk regulasi khusus HR.",
+  "acct.access.employee": "Akses karyawan: hanya melihat kebijakan yang sudah terbit.",
+  "acct.switched": "Beralih ke {name}",
 
   "lang.button": "Bahasa",
   "lang.title": "Bahasa",

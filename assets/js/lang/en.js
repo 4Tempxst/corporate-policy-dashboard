@@ -22,7 +22,6 @@ window.CP_LANG.en = {
 
   skip: "Skip to content",
   "brand.name": "Corporate Policy",
-  "user.name": "HR Admin",
   "doc.title": "{page} · Corporate Policy",
 
   "nav.primary": "Primary",
@@ -39,11 +38,14 @@ window.CP_LANG.en = {
   "nav.hrContentTitle": "Includes HR-only content (External Regulation)",
   "nav.hrContentSr": " (includes HR-only content)",
 
-  "role.viewAs": "View as",
-  "role.hr": "HR",
-  "role.employee": "Employee",
-  "role.hrLabel": "HR department",
-  "role.employeeLabel": "Employee view",
+  "acct.open": "Open account menu",
+  "acct.button": "Account: {name}",
+  "acct.switch": "Switch account",
+  "acct.demo": "Demo",
+  "acct.note": "These are sample accounts. There's no real sign-in yet, so switching only changes what this page shows.",
+  "acct.access.hr": "HR access: sees every document, including HR-only regulations.",
+  "acct.access.employee": "Employee access: sees published policies only.",
+  "acct.switched": "Switched to {name}",
 
   "lang.button": "Language",
   "lang.title": "Language",

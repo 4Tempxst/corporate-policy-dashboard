@@ -201,7 +201,8 @@
   /* ------------------------------------------------------------------ */
   var saved = readJSON(STORE);
   var state = {
-    role: saved.role === "employee" ? "employee" : "hr",
+    user: null, // set below from the saved demo account
+    role: "hr",
     requests: Array.isArray(saved.requests) ? saved.requests : [],
     acks: saved.acks && typeof saved.acks === "object" ? saved.acks : {},
     devFn: "all", devQ: "",
@@ -209,7 +210,17 @@
     intDept: "all", intQ: "", intType: null,
     reg: null
   };
-  function persist() { writeJSON(STORE, { role: state.role, requests: state.requests, acks: state.acks }); }
+  function persist() { writeJSON(STORE, { user: state.user, requests: state.requests, acks: state.acks }); }
+
+  /* Demo accounts: the profile menu switches between them; each has a role. */
+  var USERS = (D.demoUsers && D.demoUsers.length) ? D.demoUsers
+    : [{ id: "hr-admin", initials: "HA", role: "hr", name: "HR Admin", title: "HR" }];
+  function userById(id) { return USERS.filter(function (u) { return u.id === id; })[0]; }
+  function firstWithRole(role) { return USERS.filter(function (u) { return u.role === role; })[0]; }
+  function currentUser() { return userById(state.user) || USERS[0]; }
+  function setUser(u) { state.user = u.id; state.role = u.role === "employee" ? "employee" : "hr"; }
+  // Older saves kept only a role; map it to the first account with that role.
+  setUser(userById(saved.user) || (saved.role && firstWithRole(saved.role)) || USERS[0]);
 
   function allPolicies() { return state.requests.concat(D.policies); }
   function stageCounts() {
@@ -269,7 +280,7 @@
     asof.setAttribute("datetime", D.meta.asOf);
     asof.textContent = fmtDate(D.meta.asOf);
     $("#req-sub").textContent = t("req.sub", { stage: stageName(0) });
-    $("#role-label").textContent = isHR() ? t("role.hrLabel") : t("role.employeeLabel");
+    renderAccount();
     $("#lang-code").textContent = lang.toUpperCase();
     fillSelects();
     renderLangMenu();
@@ -304,6 +315,38 @@
         '<span class="choice-code" aria-hidden="true">' + esc(code.toUpperCase()) + "</span><span>" + esc(LANGS[code]._name || code) + "</span>" +
         icon("check", "ic-sm choice-check") + "</button></li>";
     }).join("");
+  }
+
+  function renderAccount() {
+    var u = currentUser(), name = tx(u.name);
+    $("#side-avatar").textContent = u.initials;
+    $("#side-name").textContent = name;
+    $("#role-label").textContent = tx(u.title);
+    $("#top-avatar").textContent = u.initials;
+    $("#profile-btn-label").textContent = t("acct.button", { name: name });
+    $("#profile-btn").setAttribute("title", name);
+    $("#pm-avatar").textContent = u.initials;
+    $("#pm-name").textContent = name;
+    $("#pm-title").textContent = tx(u.title);
+    $("#pm-access").innerHTML = icon(u.role === "employee" ? "book" : "shield", "ic-sm") +
+      "<span>" + esc(t(u.role === "employee" ? "acct.access.employee" : "acct.access.hr")) + "</span>";
+    $("#acct-list").innerHTML = USERS.map(function (x) {
+      var on = x.id === u.id;
+      return '<li><button class="choice choice-acct" type="button" data-user="' + esc(x.id) + '" aria-pressed="' + on + '">' +
+        '<span class="avatar avatar-sm" aria-hidden="true">' + esc(x.initials) + "</span>" +
+        '<span class="choice-text"><span class="choice-name">' + esc(tx(x.name)) + "</span>" +
+        '<span class="choice-sub">' + esc(tx(x.title)) + "</span></span>" +
+        icon("check", "ic-sm choice-check") + "</button></li>";
+    }).join("");
+  }
+  function switchUser(id) {
+    var u = userById(id);
+    if (!u) return;
+    if (u.id === state.user) return;
+    setUser(u);
+    persist();
+    applyRole();
+    toast(t("acct.switched", { name: tx(u.name) }));
   }
 
   function setLang(code) {
@@ -1531,8 +1574,7 @@
   /* Role switch (HR / Employee view)                                    */
   /* ------------------------------------------------------------------ */
   function applyRole() {
-    $$('input[name="role"]').forEach(function (r) { r.checked = r.value === state.role; });
-    $("#role-label").textContent = isHR() ? t("role.hrLabel") : t("role.employeeLabel");
+    renderAccount();
     $$("[data-hr-only]").forEach(function (el) {
       var target = el.classList.contains("nav-item") ? el.closest("li") || el : el;
       target.hidden = !isHR();
@@ -1553,11 +1595,12 @@
   /* Global events                                                       */
   /* ------------------------------------------------------------------ */
   document.addEventListener("click", function (e) {
-    var el = e.target.closest("[data-action],[data-export],[data-group],[data-notif],[data-goto],[data-menu],[data-lang],[data-theme-choice],[data-page],[data-reg-preset],[data-reg-remove],#reg-table th[data-sort] button,#donut-legend button,#donut .seg");
+    var el = e.target.closest("[data-action],[data-export],[data-group],[data-notif],[data-goto],[data-menu],[data-lang],[data-user],[data-theme-choice],[data-page],[data-reg-preset],[data-reg-remove],#reg-table th[data-sort] button,#donut-legend button,#donut .seg");
     if (!e.target.closest(".menu-wrap")) closeMenus();
     if (!el) return;
     if (el.hasAttribute("data-menu")) { toggleMenu(el); return; }
     if (el.hasAttribute("data-lang")) { closeMenus(null, true); setLang(el.getAttribute("data-lang")); return; }
+    if (el.hasAttribute("data-user")) { closeMenus(null, true); switchUser(el.getAttribute("data-user")); return; }
     if (el.hasAttribute("data-theme-choice")) { setTheme(el.getAttribute("data-theme-choice")); return; }
     if (el.hasAttribute("data-export")) { EXPORTS[el.getAttribute("data-export")](); return; }
     if (el.hasAttribute("data-goto")) { goToRow(el.getAttribute("data-goto"), el.getAttribute("data-id")); return; }
@@ -1610,6 +1653,13 @@
       case "open-search": openSearch(); break;
       case "open-sidebar": openSidebar(); break;
       case "close-sidebar": closeSidebar(true); break;
+      case "open-profile": {
+        // The sidebar's user block opens the same account menu as the top bar.
+        closeSidebar(false);
+        var pb = $("#profile-btn");
+        if ($("#profile-menu").hidden) toggleMenu(pb);
+        break;
+      }
       case "print": window.print(); break;
       case "copy-link": copyLink(); break;
       case "export-register": exportRegister(); break;
@@ -1622,7 +1672,7 @@
         break;
       case "clear-type": state.intType = null; renderIntTable(); syncDonutFocus(null); break;
       case "reset":
-        state.requests = []; state.role = "hr"; state.acks = {}; persist();
+        state.requests = []; setUser(USERS[0]); state.acks = {}; persist();
         renderAllData(); applyRole();
         toast(t("toast.reset"));
         break;
@@ -1645,9 +1695,6 @@
   $("#dev-fn").addEventListener("change", function (e) { state.devFn = e.target.value; renderDevTable(); });
   $("#int-search").addEventListener("input", function (e) { state.intQ = e.target.value.trim().toLowerCase(); renderIntTable(); });
   $("#int-dept").addEventListener("change", function (e) { state.intDept = e.target.value; renderIntTable(); });
-  $$('input[name="role"]').forEach(function (r) {
-    r.addEventListener("change", function () { state.role = r.value; persist(); applyRole(); });
-  });
 
   // Register filters update the list as you type or choose.
   $("#reg-filters").addEventListener("submit", function (e) { e.preventDefault(); });

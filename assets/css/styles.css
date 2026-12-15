@@ -235,13 +235,6 @@ a:hover { text-decoration: underline; }
 }
 .avatar-navy { background: var(--navy); color: var(--on-accent); }
 
-.role-switch { margin: 0; padding: 3px; border: 1px solid var(--border); border-radius: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--surface-2); }
-.role-switch legend { float: left; width: 100%; padding: 0 0 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
-.role-switch label { position: relative; display: block; }
-.role-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.role-switch span { display: block; text-align: center; padding: 6px 8px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); transition: background .15s, color .15s, box-shadow .15s; }
-.role-switch input:checked + span { background: var(--surface); color: var(--accent-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(15, 27, 45, .1), 0 0 0 1px var(--border); }
-.role-switch input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 .scrim { position: fixed; inset: 0; z-index: 35; background: var(--scrim); backdrop-filter: blur(2px); }
 
@@ -952,7 +945,6 @@ td.due-cell { white-space: nowrap; }
 @media (max-width: 420px) {
   .kpis { grid-template-columns: minmax(0, 1fr); }
   .topbar-right { gap: 2px; }
-  .topbar-right > .avatar { display: none; }
 }
 
 /* ==========================================================================
@@ -977,4 +969,52 @@ td.due-cell { white-space: nowrap; }
   .pol-side { position: static; }
   .stat { box-shadow: none; }
   .t-link { color: var(--ink); }
+}
+
+/* ==========================================================================
+   Account menu (demo accounts)
+   ========================================================================== */
+.user-btn {
+  padding: 6px; margin: -6px; width: calc(100% + 12px);
+  border: 0; border-radius: 10px; background: none; text-align: left; color: var(--ink);
+}
+.user-btn:hover { background: var(--surface-2); }
+.user-btn .user-text { flex: 1; }
+.user-btn .user-name, .user-btn .user-role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-btn-ic { color: var(--icon-faint); }
+
+.profile-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 6px 0 3px;
+  border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted);
+}
+.profile-btn:hover { background: var(--muted-bg); }
+.profile-btn[aria-expanded="true"] { background: var(--navy-50); border-color: var(--navy-100); }
+.profile-caret { width: 14px; height: 14px; }
+
+.popover-profile { width: 300px; }
+.profile-head { display: flex; align-items: center; gap: 12px; padding: 8px 10px 12px; }
+.avatar-lg { width: 44px; height: 44px; font-size: 14px; }
+.avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+.profile-text { min-width: 0; }
+.profile-name { font: 700 15px/1.3 var(--font-display); color: var(--ink); }
+.profile-title { font-size: 12.5px; color: var(--muted); }
+.profile-access {
+  display: flex; align-items: flex-start; gap: 8px; margin: 0 4px 8px; padding: 9px 10px;
+  border-radius: 9px; background: var(--surface-2); color: var(--ink-2); font-size: 12.5px; line-height: 1.45;
+}
+.profile-access .ic { flex: none; margin-top: 1px; color: var(--accent-ink); }
+.profile-switch-title { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border); }
+.badge-demo { height: 20px; padding: 0 7px; font-size: 11px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-bd); }
+.choice-acct { gap: 10px; }
+.choice-text { display: flex; flex-direction: column; min-width: 0; }
+.choice-name { font-weight: 600; color: var(--ink); }
+.choice-sub { font-size: 12px; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.choice-acct[aria-pressed="true"] .choice-name { color: var(--accent-ink); }
+.choice-acct[aria-pressed="true"] .avatar { background: var(--navy); color: var(--on-accent); }
+
+@media (max-width: 760px) {
+  .popover-profile { width: min(300px, calc(100vw - 24px)); }
+}
+@media print {
+  .profile-btn .profile-caret, .user-btn-ic { display: none; }
 }
