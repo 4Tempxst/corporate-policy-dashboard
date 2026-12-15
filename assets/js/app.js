@@ -100,7 +100,7 @@
     var last = pts[pts.length - 1];
     return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
       '<path d="' + d + '" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.5" fill="var(--series-1)" stroke="#fff" stroke-width="1.5"/></svg>';
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.5" fill="var(--series-1)" stroke="var(--surface)" stroke-width="1.5"/></svg>';
   }
 
   function deltaBadge(diff, prevMonth) {
@@ -215,7 +215,7 @@
     var out = [];
     out.push('<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Average days to close per month: ' +
       data.map(function (d) { return d.month + " " + d.days; }).join(", ") + '">');
-    out.push('<defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#257de0" stop-opacity=".2"/><stop offset="1" stop-color="#257de0" stop-opacity="0"/></linearGradient></defs>');
+    out.push('<defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--series-1);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--series-1);stop-opacity:0"/></linearGradient></defs>');
     ticks.forEach(function (t) {
       var y = Y(t).toFixed(1);
       if (t) out.push('<line class="gridline" x1="' + m.l + '" x2="' + (W - m.r + 14) + '" y1="' + y + '" y2="' + y + '"/>');
