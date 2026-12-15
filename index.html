@@ -3,13 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Policy Overview · Corporate Policy</title>
 <meta name="description" content="Corporate Policy overview for HR: policy development, external regulations and internal regulations in one place.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- Apply the saved theme and language before the page paints, so it never flashes. -->
+<script>
+  (function () {
+    var p = {};
+    try { p = JSON.parse(localStorage.getItem("cp-prefs") || "{}") || {}; } catch (e) { /* storage blocked */ }
+    var t = p.theme === "light" || p.theme === "dark" ? p.theme : "system";
+    var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (p.lang) document.documentElement.lang = p.lang;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
+<!-- Languages: one file each. To add one, copy lang/en.js, translate it and add a line here. -->
+<script src="assets/js/lang/en.js" defer></script>
+<script src="assets/js/lang/id.js" defer></script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/app.js" defer></script>
 </head>
@@ -32,67 +47,78 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
   <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
   <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2h12"/><path d="M6 22h12"/><path d="M17 2v4.17a2 2 0 0 1-.59 1.42L12 12 7.59 7.59A2 2 0 0 1 7 6.17V2"/><path d="M7 22v-4.17a2 2 0 0 1 .59-1.42L12 12l4.41 4.41a2 2 0 0 1 .59 1.42V22"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.38 3.62a2.12 2.12 0 0 1 3 3L7.37 18.64 3 20l1.36-4.37z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 10h18"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0z"/><path d="m18 7-3 7a3 3 0 0 0 6 0z"/></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
   <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-filter-x" viewBox="0 0 24 24"><path d="M13 13.5V20l-2 1v-7.5L4 5h12"/><path d="m17 3 5 5"/><path d="m22 3-5 5"/></symbol>
 </svg>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
 <div class="app">
   <!-- Sidebar ------------------------------------------------------------ -->
-  <aside class="sidebar" id="sidebar" aria-label="Primary">
+  <aside class="sidebar" id="sidebar" aria-label="Primary" data-i18n-aria-label="nav.primary">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
       <span class="brand-text">
-        <span class="brand-name">Corporate Policy</span>
-        <span class="brand-sub">Emtek Group · HR</span>
+        <span class="brand-name" data-i18n="brand.name">Corporate Policy</span>
+        <span class="brand-sub" id="brand-sub">Emtek Group · HR</span>
       </span>
-      <button class="icon-btn sidebar-close" type="button" data-action="close-sidebar" aria-label="Close menu"><svg class="ic"><use href="#i-x"/></svg></button>
+      <button class="icon-btn sidebar-close" type="button" data-action="close-sidebar" aria-label="Close menu" data-i18n-aria-label="nav.close"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
 
     <nav class="nav">
-      <p class="nav-label" id="nav-menu">Menu</p>
+      <p class="nav-label" id="nav-menu" data-i18n="nav.menu">Menu</p>
       <ul aria-labelledby="nav-menu">
-        <li><a class="nav-item is-active" href="#overview" data-nav="overview" aria-current="page"><svg class="ic"><use href="#i-overview"/></svg><span>Overview</span></a></li>
-        <li><a class="nav-item" href="#internal-regulation" data-nav="policy-register"><svg class="ic"><use href="#i-book"/></svg><span>Policy Register</span></a></li>
-        <li><a class="nav-item" href="#policy-request" data-nav="policy-request" data-action="open-request"><svg class="ic"><use href="#i-file-plus"/></svg><span>Policy Request</span></a></li>
+        <li><a class="nav-item is-active" href="#overview" data-nav="overview" aria-current="page"><svg class="ic"><use href="#i-overview"/></svg><span data-i18n="nav.overview">Overview</span></a></li>
+        <li><a class="nav-item" href="#/register" data-nav="policy-register"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="nav.register">Policy Register</span></a></li>
+        <li><a class="nav-item" href="#policy-request" data-nav="policy-request" data-action="open-request" data-hr-only><svg class="ic"><use href="#i-file-plus"/></svg><span data-i18n="nav.request">Policy Request</span></a></li>
       </ul>
 
-      <p class="nav-label" id="nav-pillar">Policy Pillar</p>
-      <ul aria-labelledby="nav-pillar">
-        <li><a class="nav-item" href="#pillar-governance-strategy" data-nav="governance-strategy" data-pillar="governance-strategy" title="Includes HR-only content (External Regulation)"><svg class="ic"><use href="#i-landmark"/></svg><span>Governance &amp; Strategy</span><svg class="ic ic-sm nav-lock" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only"> (includes HR-only content)</span></a></li>
-        <li><a class="nav-item" href="#pillar-digitalization" data-nav="digitalization" data-pillar="digitalization"><svg class="ic"><use href="#i-monitor"/></svg><span>Digitalization</span></a></li>
-        <li><a class="nav-item" href="#pillar-awareness-program" data-nav="awareness-program" data-pillar="awareness-program"><svg class="ic"><use href="#i-megaphone"/></svg><span>Awareness Program</span></a></li>
+      <p class="nav-label" id="nav-pillar" data-i18n="nav.pillars">Policy Pillar</p>
+      <ul aria-labelledby="nav-pillar" id="nav-pillars">
+        <li><a class="nav-item" href="#pillar-governance-strategy" data-nav="governance-strategy" data-pillar="governance-strategy" title="Includes HR-only content (External Regulation)" data-i18n-title="nav.hrContentTitle"><svg class="ic"><use href="#i-landmark"/></svg><span data-pillar-name="governance-strategy">Governance &amp; Strategy</span><svg class="ic ic-sm nav-lock" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only" data-i18n="nav.hrContentSr"> (includes HR-only content)</span></a></li>
+        <li><a class="nav-item" href="#pillar-digitalization" data-nav="digitalization" data-pillar="digitalization"><svg class="ic"><use href="#i-monitor"/></svg><span data-pillar-name="digitalization">Digitalization</span></a></li>
+        <li><a class="nav-item" href="#pillar-awareness-program" data-nav="awareness-program" data-pillar="awareness-program"><svg class="ic"><use href="#i-megaphone"/></svg><span data-pillar-name="awareness-program">Awareness Program</span></a></li>
       </ul>
 
-      <p class="nav-label" id="nav-insights">Insights</p>
+      <p class="nav-label" id="nav-insights" data-i18n="nav.insights">Insights</p>
       <ul aria-labelledby="nav-insights">
-        <li><a class="nav-item" href="#reports" data-nav="reports"><svg class="ic"><use href="#i-chart"/></svg><span>Reports &amp; Analytics</span></a></li>
+        <li><a class="nav-item" href="#reports" data-nav="reports"><svg class="ic"><use href="#i-chart"/></svg><span data-i18n="nav.reports">Reports &amp; Analytics</span></a></li>
       </ul>
     </nav>
 
     <div class="sidebar-foot">
       <div class="user">
         <span class="avatar avatar-navy" aria-hidden="true">HA</span>
-        <span class="user-text"><span class="user-name">HR Admin</span><span class="user-role" id="role-label">HR department</span></span>
+        <span class="user-text"><span class="user-name" data-i18n="user.name">HR Admin</span><span class="user-role" id="role-label">HR department</span></span>
       </div>
       <fieldset class="role-switch">
-        <legend>View as</legend>
-        <label><input type="radio" name="role" value="hr" checked><span>HR</span></label>
-        <label><input type="radio" name="role" value="employee"><span>Employee</span></label>
+        <legend data-i18n="role.viewAs">View as</legend>
+        <label><input type="radio" name="role" value="hr" checked><span data-i18n="role.hr">HR</span></label>
+        <label><input type="radio" name="role" value="employee"><span data-i18n="role.employee">Employee</span></label>
       </fieldset>
     </div>
   </aside>
@@ -101,18 +127,41 @@
   <!-- Main column ------------------------------------------------------- -->
   <div class="shell">
     <header class="topbar">
-      <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
-      <nav class="crumbs" aria-label="Breadcrumb"><span>Corporate Policy</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page">Overview</span></nav>
+      <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="Open menu" data-i18n-aria-label="nav.open" aria-controls="sidebar" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" data-i18n-aria-label="nav.breadcrumb"></nav>
       <button class="search-btn" type="button" data-action="open-search" aria-keyshortcuts="Control+K">
         <svg class="ic"><use href="#i-search"/></svg>
-        <span class="search-placeholder">Search policies, regulations…</span>
+        <span class="search-placeholder" data-i18n="search.button">Search policies, regulations…</span>
         <kbd>Ctrl K</kbd>
       </button>
       <div class="topbar-right">
         <div class="menu-wrap">
-          <button class="icon-btn" type="button" id="bell-btn" data-action="toggle-notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel"><svg class="ic"><use href="#i-bell"/></svg><span class="dot" aria-hidden="true"></span></button>
+          <button class="icon-btn icon-btn-label" type="button" id="lang-btn" data-menu="lang-menu" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="ic"><use href="#i-globe"/></svg><span class="btn-code" id="lang-code" aria-hidden="true">EN</span><span class="sr-only" data-i18n="lang.button">Language</span>
+          </button>
+          <div class="popover popover-sm" id="lang-menu" hidden>
+            <p class="popover-title" data-i18n="lang.title">Language</p>
+            <ul class="choice-list" id="lang-list" role="group" aria-label="Language" data-i18n-aria-label="lang.title"></ul>
+            <p class="popover-note" data-i18n="lang.note">Translations are built in, so nothing on this page is sent to a translation service.</p>
+          </div>
+        </div>
+        <div class="menu-wrap">
+          <button class="icon-btn" type="button" id="theme-btn" data-menu="theme-menu" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Appearance" data-i18n-aria-label="theme.button">
+            <svg class="ic"><use id="theme-icon" href="#i-sun"/></svg>
+          </button>
+          <div class="popover popover-sm" id="theme-menu" hidden>
+            <p class="popover-title" data-i18n="theme.title">Appearance</p>
+            <ul class="choice-list" role="group" aria-label="Appearance" data-i18n-aria-label="theme.title">
+              <li><button class="choice" type="button" data-theme-choice="system" aria-pressed="false"><svg class="ic"><use href="#i-monitor"/></svg><span data-i18n="theme.system">Match my computer</span><svg class="ic ic-sm choice-check" aria-hidden="true"><use href="#i-check"/></svg></button></li>
+              <li><button class="choice" type="button" data-theme-choice="light" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg><span data-i18n="theme.light">Light</span><svg class="ic ic-sm choice-check" aria-hidden="true"><use href="#i-check"/></svg></button></li>
+              <li><button class="choice" type="button" data-theme-choice="dark" aria-pressed="false"><svg class="ic"><use href="#i-moon"/></svg><span data-i18n="theme.dark">Dark</span><svg class="ic ic-sm choice-check" aria-hidden="true"><use href="#i-check"/></svg></button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu-wrap">
+          <button class="icon-btn" type="button" id="bell-btn" data-menu="notif-panel" aria-label="Notifications" data-i18n-aria-label="notif.title" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel"><svg class="ic"><use href="#i-bell"/></svg><span class="dot" aria-hidden="true"></span></button>
           <div class="popover" id="notif-panel" hidden>
-            <p class="popover-title">Notifications</p>
+            <p class="popover-title" data-i18n="notif.title">Notifications</p>
             <ul class="notif-list" id="notif-list"></ul>
           </div>
         </div>
@@ -121,225 +170,293 @@
     </header>
 
     <main id="main" class="main" tabindex="-1">
-      <!-- Page header -->
-      <section class="page-head" id="overview" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Corporate Policy · <span id="period-label">Q4 2026</span></p>
-          <h1 id="page-title">Policy overview</h1>
-          <p class="lede">Policy development, external regulations and internal regulations in one place. Data as of <time id="asof" datetime="2026-12-09">9 Dec 2026</time>.</p>
-        </div>
-        <div class="page-actions">
-          <a class="btn btn-ghost" href="#reports"><svg class="ic"><use href="#i-download"/></svg>Export</a>
-          <button class="btn btn-primary" type="button" data-action="open-request"><svg class="ic"><use href="#i-plus"/></svg>New policy request</button>
-        </div>
-      </section>
-
-      <!-- KPI strip -->
-      <section class="kpis" id="kpis" aria-label="Key figures"></section>
-
-      <!-- A. Policy development -->
-      <section class="section" id="policy-development" aria-labelledby="sec-a-title">
-        <div class="section-head">
-          <span class="section-letter" aria-hidden="true">A</span>
-          <div class="section-title">
-            <h2 id="sec-a-title">Policy Development</h2>
-            <p>Policies currently being drafted, from first draft to publication.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-a">
-          <article class="card reveal" aria-labelledby="lifecycle-title">
-            <header class="card-head">
-              <div><h3 id="lifecycle-title">Lifecycle</h3><p>Documents by stage, 2026</p></div>
-              <span class="pill-count" id="lifecycle-total">17 documents</span>
-            </header>
-            <div class="card-body">
-              <div class="stagebar" id="stagebar" role="img" aria-label="Documents by stage"></div>
-              <ol class="stages" id="stages"></ol>
-              <div class="next-up" id="next-up"></div>
-            </div>
-          </article>
-
-          <article class="card reveal" aria-labelledby="trend-title">
-            <header class="card-head">
-              <div><h3 id="trend-title">Time to close</h3><p>Average days from draft to publication · lower is better</p></div>
-              <span class="delta delta-good" id="trend-delta"></span>
-            </header>
-            <div class="card-body">
-              <div class="trend" id="trend"></div>
-            </div>
-          </article>
-        </div>
-
-        <article class="card table-card reveal" id="policy-request" aria-labelledby="dev-title">
-          <header class="card-head">
-            <div><h3 id="dev-title">Policies in development</h3><p>Most recent updates</p></div>
-            <div class="toolbar">
-              <label class="field field-search">
-                <span class="sr-only">Filter policies</span>
-                <svg class="ic"><use href="#i-search"/></svg>
-                <input type="search" id="dev-search" placeholder="Filter titles…" autocomplete="off">
-              </label>
-              <label class="field field-select">
-                <span class="field-prefix">Function</span>
-                <select id="dev-fn" aria-label="Function">
-                  <option value="all">All</option><option>HR</option><option>Finance</option><option>GA</option><option>IT</option>
-                </select>
-                <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
-              </label>
-            </div>
-          </header>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Policies in development table">
-            <table class="table" id="dev-table">
-              <thead><tr><th scope="col">Type</th><th scope="col">Policy</th><th scope="col">Function</th><th scope="col">Stage</th><th scope="col">Status</th><th scope="col">PIC</th><th scope="col" class="num">Updated</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <footer class="card-foot"><span id="dev-count"></span><button class="link-btn" type="button" data-action="open-request"><svg class="ic ic-sm"><use href="#i-plus"/></svg>New policy request</button></footer>
-        </article>
-      </section>
-
-      <!-- B. External regulation -->
-      <section class="section" id="external-regulation" aria-labelledby="sec-b-title">
-        <div class="section-head">
-          <span class="section-letter" aria-hidden="true">B</span>
-          <div class="section-title">
-            <h2 id="sec-b-title">External Regulation <span class="badge badge-hr"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>HR only</span></h2>
-            <p>Government and regulator rules (UU, PP, POJK, PBI, PMK) and how the company fulfils them.</p>
-          </div>
-        </div>
-
-        <article class="card reveal" id="ext-card" aria-labelledby="ext-title">
-          <h3 class="sr-only" id="ext-title">External regulation monitor</h3>
-          <div class="ext-summary">
-            <div class="ext-block">
-              <p class="block-title">Fulfillment status</p>
-              <p class="ext-hero" id="ext-hero"></p>
-              <div class="splitbar" id="ext-split" role="img"></div>
-              <ul class="legend" id="ext-split-legend"></ul>
-            </div>
-            <div class="ext-block">
-              <p class="block-title">By institution</p>
-              <ul class="barlist" id="ext-barlist"></ul>
-            </div>
-          </div>
-          <div class="card-toolbar">
-            <div class="chips" role="group" aria-label="Filter by institution" id="ext-chips"></div>
-          </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="External regulations table">
-            <table class="table table-ext" id="ext-table">
-              <thead><tr><th scope="col">Regulation</th><th scope="col">Requirement</th><th scope="col">Concern</th><th scope="col">Fulfillment</th><th scope="col">Status</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <footer class="card-foot"><span id="ext-count"></span><span class="muted">Effective dates from official JDIH / BPK records</span></footer>
-        </article>
-
-        <div class="card locked reveal" id="ext-locked" hidden>
-          <span class="locked-icon" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+      <!-- ================================================================ -->
+      <!-- View: Overview                                                    -->
+      <!-- ================================================================ -->
+      <div class="view" id="view-overview" data-view="overview">
+        <!-- Page header -->
+        <section class="page-head" id="overview" aria-labelledby="page-title">
           <div>
-            <h3>External regulation monitor is visible to HR only</h3>
-            <p>You are viewing the dashboard as an employee. Switch the view back to HR in the sidebar to see regulations, requirements and fulfillment.</p>
+            <p class="eyebrow"><span data-i18n="brand.name">Corporate Policy</span> · <span id="period-label">Q4 2026</span></p>
+            <h1 id="page-title" tabindex="-1" data-i18n="ov.title">Policy overview</h1>
+            <p class="lede"><span data-i18n="ov.lede">Policy development, external regulations and internal regulations in one place.</span> <span data-i18n="ov.asOf">Data as of</span> <time id="asof" datetime="2026-12-09">9 Dec 2026</time>.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- C. Internal regulation -->
-      <section class="section" id="internal-regulation" aria-labelledby="sec-c-title">
-        <div class="section-head">
-          <span class="section-letter" aria-hidden="true">C</span>
-          <div class="section-title">
-            <h2 id="sec-c-title">Internal Regulation</h2>
-            <p>The company's existing regulations: policies, SOPs, work instructions, memos and decrees (SK).</p>
+          <div class="page-actions">
+            <a class="btn btn-ghost" href="#reports"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="ov.export">Export</span></a>
+            <button class="btn btn-primary" type="button" data-action="open-request" data-hr-only><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="req.new">New policy request</span></button>
           </div>
-        </div>
+        </section>
 
-        <div class="grid grid-c">
-          <article class="card table-card reveal" aria-labelledby="int-title">
+        <!-- KPI strip -->
+        <section class="kpis" id="kpis" aria-label="Key figures" data-i18n-aria-label="kpi.region"></section>
+
+        <!-- A. Policy development -->
+        <section class="section" id="policy-development" aria-labelledby="sec-a-title">
+          <div class="section-head">
+            <span class="section-letter" aria-hidden="true">A</span>
+            <div class="section-title">
+              <h2 id="sec-a-title" data-i18n="a.title">Policy Development</h2>
+              <p data-i18n="a.desc">Policies currently being drafted, from first draft to publication.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-a">
+            <article class="card reveal" aria-labelledby="lifecycle-title">
+              <header class="card-head">
+                <div><h3 id="lifecycle-title" data-i18n="a.lifecycle">Lifecycle</h3><p id="lifecycle-sub">Documents by stage, 2026</p></div>
+                <span class="pill-count" id="lifecycle-total">17 documents</span>
+              </header>
+              <div class="card-body">
+                <div class="stagebar" id="stagebar" role="img" aria-label="Documents by stage"></div>
+                <ol class="stages" id="stages"></ol>
+                <div class="next-up" id="next-up"></div>
+              </div>
+            </article>
+
+            <article class="card reveal" aria-labelledby="trend-title">
+              <header class="card-head">
+                <div><h3 id="trend-title" data-i18n="a.ttc">Time to close</h3><p data-i18n="a.ttcDesc">Average days from draft to publication · lower is better</p></div>
+                <span class="delta delta-good" id="trend-delta"></span>
+              </header>
+              <div class="card-body">
+                <div class="trend" id="trend"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card table-card reveal" id="policy-request" aria-labelledby="dev-title">
             <header class="card-head">
-              <div><h3 id="int-title">Policy register</h3><p>Latest internal regulations</p></div>
+              <div><h3 id="dev-title" data-i18n="a.devTitle">Policies in development</h3><p data-i18n="a.devDesc">Most recent updates</p></div>
               <div class="toolbar">
                 <label class="field field-search">
-                  <span class="sr-only">Filter internal regulations</span>
+                  <span class="sr-only" data-i18n="a.filter">Filter policies</span>
                   <svg class="ic"><use href="#i-search"/></svg>
-                  <input type="search" id="int-search" placeholder="Filter titles or IDs…" autocomplete="off">
+                  <input type="search" id="dev-search" placeholder="Filter titles…" data-i18n-placeholder="a.filterPh" autocomplete="off">
                 </label>
                 <label class="field field-select">
-                  <span class="field-prefix">Department</span>
-                  <select id="int-dept" aria-label="Department">
-                    <option value="all">All</option><option>HR</option><option>Finance</option><option>GA</option><option>IT</option>
-                  </select>
+                  <span class="field-prefix" data-i18n="col.function">Function</span>
+                  <select id="dev-fn" data-options="dept"></select>
                   <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
                 </label>
               </div>
             </header>
-            <div class="active-filter" id="int-type-filter" hidden></div>
-            <div class="table-wrap" tabindex="0" role="region" aria-label="Internal regulations table">
-              <table class="table" id="int-table">
-                <thead><tr><th scope="col">Regulation</th><th scope="col">Dept</th><th scope="col" class="num">Issued</th><th scope="col">Status</th><th scope="col">PIC</th></tr></thead>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Policies in development table" data-i18n-aria-label="a.tableLabel">
+              <table class="table" id="dev-table">
+                <thead><tr><th scope="col" data-i18n="col.type">Type</th><th scope="col" data-i18n="col.policy">Policy</th><th scope="col" data-i18n="col.function">Function</th><th scope="col" data-i18n="col.stage">Stage</th><th scope="col" data-i18n="col.status">Status</th><th scope="col" data-i18n="col.pic">PIC</th><th scope="col" class="num" data-i18n="col.updated">Updated</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
-            <footer class="card-foot"><span id="int-count"></span></footer>
+            <footer class="card-foot"><span id="dev-count"></span><button class="link-btn" type="button" data-action="open-request" data-hr-only><svg class="ic ic-sm"><use href="#i-plus"/></svg><span data-i18n="req.new">New policy request</span></button></footer>
           </article>
+        </section>
 
-          <article class="card reveal" aria-labelledby="type-title">
-            <header class="card-head">
-              <div><h3 id="type-title">Published by type</h3><p>Select a type to filter the register</p></div>
-            </header>
-            <div class="card-body donut-body">
-              <div class="donut" id="donut"></div>
-              <ul class="donut-legend" id="donut-legend"></ul>
+        <!-- B. External regulation -->
+        <section class="section" id="external-regulation" aria-labelledby="sec-b-title">
+          <div class="section-head">
+            <span class="section-letter" aria-hidden="true">B</span>
+            <div class="section-title">
+              <h2 id="sec-b-title"><span data-i18n="b.title">External Regulation</span> <span class="badge badge-hr"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="common.hrOnly">HR only</span></span></h2>
+              <p data-i18n="b.desc">Government and regulator rules (UU, PP, POJK, PBI, PMK) and how the company fulfils them.</p>
             </div>
+          </div>
+
+          <article class="card reveal" id="ext-card" aria-labelledby="ext-title">
+            <h3 class="sr-only" id="ext-title" data-i18n="b.monitor">External regulation monitor</h3>
+            <div class="ext-summary">
+              <div class="ext-block">
+                <p class="block-title" data-i18n="b.fulfilment">Fulfillment status</p>
+                <p class="ext-hero" id="ext-hero"></p>
+                <div class="splitbar" id="ext-split" role="img"></div>
+                <ul class="legend" id="ext-split-legend"></ul>
+              </div>
+              <div class="ext-block">
+                <p class="block-title" data-i18n="b.byInstitution">By institution</p>
+                <ul class="barlist" id="ext-barlist"></ul>
+              </div>
+            </div>
+            <div class="card-toolbar">
+              <div class="chips" role="group" aria-label="Filter by institution" data-i18n-aria-label="b.filterInst" id="ext-chips"></div>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="External regulations table" data-i18n-aria-label="b.tableLabel">
+              <table class="table table-ext" id="ext-table">
+                <thead><tr><th scope="col" data-i18n="col.regulation">Regulation</th><th scope="col" data-i18n="col.requirement">Requirement</th><th scope="col" data-i18n="col.concern">Concern</th><th scope="col" data-i18n="col.fulfilment">Fulfillment</th><th scope="col" data-i18n="col.status">Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <footer class="card-foot"><span id="ext-count"></span><span class="muted" data-i18n="b.source">Effective dates from official JDIH / BPK records</span></footer>
           </article>
-        </div>
-      </section>
 
-      <!-- Policy pillars -->
-      <section class="section" id="pillars" aria-labelledby="sec-p-title">
-        <div class="section-head">
-          <span class="section-letter section-icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
-          <div class="section-title">
-            <h2 id="sec-p-title">Policy Pillars</h2>
-            <p>Progress of the three corporate policy programs and their workstreams.</p>
+          <div class="card locked reveal" id="ext-locked" hidden>
+            <span class="locked-icon" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+            <div>
+              <h3 data-i18n="b.lockedTitle">External regulation monitor is visible to HR only</h3>
+              <p data-i18n="b.lockedText">You are viewing the dashboard as an employee. Switch the view back to HR in the sidebar to see regulations, requirements and fulfillment.</p>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-pillars" id="pillar-grid"></div>
-      </section>
+        </section>
 
-      <!-- Reports & analytics -->
-      <section class="section" id="reports" aria-labelledby="sec-r-title">
-        <div class="section-head">
-          <span class="section-letter section-icon" aria-hidden="true"><svg class="ic"><use href="#i-chart"/></svg></span>
-          <div class="section-title">
-            <h2 id="sec-r-title">Reports &amp; Analytics</h2>
-            <p>Download the data behind this dashboard or save the page as a PDF.</p>
+        <!-- C. Internal regulation -->
+        <section class="section" id="internal-regulation" aria-labelledby="sec-c-title">
+          <div class="section-head">
+            <span class="section-letter" aria-hidden="true">C</span>
+            <div class="section-title">
+              <h2 id="sec-c-title" data-i18n="c.title">Internal Regulation</h2>
+              <p data-i18n="c.desc">The company's existing regulations: policies, SOPs, work instructions, memos and decrees (SK).</p>
+            </div>
           </div>
-        </div>
-        <div class="card reveal reports">
-          <button class="report-btn" type="button" data-export="policies"><span class="report-icon"><svg class="ic"><use href="#i-file-text"/></svg></span><span><strong>Policy development</strong><small>CSV · stages, status and PIC</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
-          <button class="report-btn" type="button" data-export="regulations" id="export-regulations"><span class="report-icon"><svg class="ic"><use href="#i-scale"/></svg></span><span><strong>External regulations</strong><small>CSV · requirement, concern, fulfillment</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
-          <button class="report-btn" type="button" data-export="internal"><span class="report-icon"><svg class="ic"><use href="#i-book"/></svg></span><span><strong>Internal regulations</strong><small>CSV · ID, type, department, status</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
-          <button class="report-btn" type="button" data-action="print"><span class="report-icon"><svg class="ic"><use href="#i-printer"/></svg></span><span><strong>Print dashboard</strong><small>Save the whole page as PDF</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-        </div>
-      </section>
+
+          <div class="grid grid-c">
+            <article class="card table-card reveal" aria-labelledby="int-title">
+              <header class="card-head">
+                <div><h3 id="int-title" data-i18n="c.latest">Latest internal regulations</h3><p><a href="#/register" class="inline-link"><span data-i18n="c.openRegister">Open the full policy register</span> <svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p></div>
+                <div class="toolbar">
+                  <label class="field field-search">
+                    <span class="sr-only" data-i18n="c.filter">Filter internal regulations</span>
+                    <svg class="ic"><use href="#i-search"/></svg>
+                    <input type="search" id="int-search" placeholder="Filter titles or IDs…" data-i18n-placeholder="c.filterPh" autocomplete="off">
+                  </label>
+                  <label class="field field-select">
+                    <span class="field-prefix" data-i18n="col.department">Department</span>
+                    <select id="int-dept" data-options="dept"></select>
+                    <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
+                  </label>
+                </div>
+              </header>
+              <div class="active-filter" id="int-type-filter" hidden></div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Internal regulations table" data-i18n-aria-label="c.tableLabel">
+                <table class="table" id="int-table">
+                  <thead><tr><th scope="col" data-i18n="col.regulation">Regulation</th><th scope="col" data-i18n="col.dept">Dept</th><th scope="col" class="num" data-i18n="col.issued">Issued</th><th scope="col" data-i18n="col.status">Status</th><th scope="col" data-i18n="col.pic">PIC</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <footer class="card-foot"><span id="int-count"></span><a class="link-btn" href="#/register"><span data-i18n="c.viewAll">View all in the register</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></footer>
+            </article>
+
+            <article class="card reveal" aria-labelledby="type-title">
+              <header class="card-head">
+                <div><h3 id="type-title" data-i18n="c.byType">Published by type</h3><p data-i18n="c.byTypeDesc">Select a type to filter the list</p></div>
+              </header>
+              <div class="card-body donut-body">
+                <div class="donut" id="donut"></div>
+                <ul class="donut-legend" id="donut-legend"></ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Policy pillars -->
+        <section class="section" id="pillars" aria-labelledby="sec-p-title">
+          <div class="section-head">
+            <span class="section-letter section-icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+            <div class="section-title">
+              <h2 id="sec-p-title" data-i18n="p.title">Policy Pillars</h2>
+              <p data-i18n="p.desc">Progress of the three corporate policy programs and their workstreams.</p>
+            </div>
+          </div>
+          <div class="grid grid-pillars" id="pillar-grid"></div>
+        </section>
+
+        <!-- Reports & analytics -->
+        <section class="section" id="reports" aria-labelledby="sec-r-title">
+          <div class="section-head">
+            <span class="section-letter section-icon" aria-hidden="true"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <div class="section-title">
+              <h2 id="sec-r-title" data-i18n="r.title">Reports &amp; Analytics</h2>
+              <p data-i18n="r.desc">Download the data behind this dashboard or save the page as a PDF.</p>
+            </div>
+          </div>
+          <div class="card reveal reports">
+            <button class="report-btn" type="button" data-export="policies"><span class="report-icon"><svg class="ic"><use href="#i-file-text"/></svg></span><span><strong data-i18n="r.dev">Policy development</strong><small data-i18n="r.devDesc">CSV · stages, status and PIC</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
+            <button class="report-btn" type="button" data-export="regulations" id="export-regulations"><span class="report-icon"><svg class="ic"><use href="#i-scale"/></svg></span><span><strong data-i18n="r.ext">External regulations</strong><small data-i18n="r.extDesc">CSV · requirement, concern, fulfillment</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
+            <button class="report-btn" type="button" data-export="internal"><span class="report-icon"><svg class="ic"><use href="#i-book"/></svg></span><span><strong data-i18n="r.int">Internal regulations</strong><small data-i18n="r.intDesc">CSV · ID, type, department, status</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-download"/></svg></button>
+            <button class="report-btn" type="button" data-action="print"><span class="report-icon"><svg class="ic"><use href="#i-printer"/></svg></span><span><strong data-i18n="r.print">Print dashboard</strong><small data-i18n="r.printDesc">Save the whole page as PDF</small></span><svg class="ic ic-sm report-go" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- View: Policy register  (#/register)                               -->
+      <!-- ================================================================ -->
+      <div class="view" id="view-register" data-view="register" hidden>
+        <section class="page-head" aria-labelledby="reg-title">
+          <div>
+            <p class="eyebrow"><span data-i18n="brand.name">Corporate Policy</span> · <span data-i18n="nav.register">Policy Register</span></p>
+            <h1 id="reg-title" tabindex="-1" data-i18n="reg.title">Policy register</h1>
+            <p class="lede" id="reg-lede" data-i18n="reg.lede">Every policy, SOP, work instruction, guideline, memo and decree in one list, published or in progress.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-action="export-register"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="reg.export">Download this list</span></button>
+            <button class="btn btn-primary" type="button" data-action="open-request" data-hr-only><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="req.new">New policy request</span></button>
+          </div>
+        </section>
+
+        <section class="stat-row" id="reg-stats" aria-label="Register summary" data-i18n-aria-label="reg.summary"></section>
+
+        <article class="card table-card" aria-labelledby="reg-list-title">
+          <h2 class="sr-only" id="reg-list-title" data-i18n="reg.listTitle">Documents</h2>
+          <form class="reg-toolbar" id="reg-filters" role="search" aria-label="Filter the register" data-i18n-aria-label="reg.filterLabel">
+            <label class="field field-search field-grow">
+              <span class="sr-only" data-i18n="reg.searchLabel">Search the register</span>
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input type="search" id="reg-q" name="q" placeholder="Search by title, ID or person…" data-i18n-placeholder="reg.searchPh" autocomplete="off">
+            </label>
+            <label class="field field-select">
+              <span class="field-prefix" data-i18n="col.type">Type</span>
+              <select id="reg-type" name="type" data-options="type"></select>
+              <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
+            </label>
+            <label class="field field-select">
+              <span class="field-prefix" data-i18n="col.department">Department</span>
+              <select id="reg-dept" name="dept" data-options="dept"></select>
+              <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
+            </label>
+            <label class="field field-select" data-hr-only>
+              <span class="field-prefix" data-i18n="col.status">Status</span>
+              <select id="reg-status" name="status" data-options="lifecycle"></select>
+              <svg class="ic ic-sm"><use href="#i-chevron-down"/></svg>
+            </label>
+          </form>
+          <div class="active-filter" id="reg-active" hidden></div>
+          <p class="note-bar" id="reg-employee-note" hidden><svg class="ic ic-sm" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="reg.employeeNote">You're seeing published documents only. Drafts and documents under review are visible to HR.</span></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Policy register table" data-i18n-aria-label="reg.tableLabel">
+            <table class="table" id="reg-table">
+              <thead><tr>
+                <th scope="col" data-sort="title" aria-sort="none"><button class="th-sort" type="button"><span data-i18n="col.document">Document</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg></button></th>
+                <th scope="col" data-i18n="col.department">Department</th>
+                <th scope="col" data-i18n="col.status">Status</th>
+                <th scope="col" data-i18n="col.version">Version</th>
+                <th scope="col" class="num" data-sort="date" aria-sort="descending"><button class="th-sort" type="button"><span data-i18n="col.updated">Updated</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></button></th>
+                <th scope="col" class="num" data-sort="review" aria-sort="none"><button class="th-sort" type="button"><span data-i18n="col.reviewDue">Review due</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg></button></th>
+                <th scope="col" data-i18n="col.pic">PIC</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <footer class="card-foot"><span id="reg-count" aria-live="polite"></span><nav class="pager" id="reg-pager" aria-label="Pages" data-i18n-aria-label="reg.pages"></nav></footer>
+        </article>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- View: One policy  (#/policy/<id>) — filled in by app.js           -->
+      <!-- ================================================================ -->
+      <div class="view" id="view-policy" data-view="policy" hidden></div>
 
       <footer class="page-foot">
-        <p>Corporate Policy · Emtek Group HR · Internal use.</p>
-        <p>Policy development and internal regulation entries are sample data. External regulations are real; their requirement, concern and fulfillment notes are illustrative. <button class="link-btn" type="button" data-action="reset">Reset demo data</button></p>
+        <p><span data-i18n="brand.name">Corporate Policy</span> · <span id="foot-org">Emtek Group · HR</span> · <span data-i18n="foot.internal">Internal use.</span></p>
+        <p><span data-i18n="foot.sample">Policy development and internal regulation entries are sample data. External regulations are real; their requirement, concern and fulfillment notes are illustrative.</span> <button class="link-btn" type="button" data-action="reset" data-i18n="foot.reset">Reset demo data</button></p>
       </footer>
     </main>
   </div>
 </div>
 
 <!-- Search / command palette -->
-<dialog class="cmdk" id="cmdk" aria-label="Search">
+<dialog class="cmdk" id="cmdk" aria-label="Search" data-i18n-aria-label="search.label">
   <div class="cmdk-input">
     <svg class="ic"><use href="#i-search"/></svg>
-    <input type="text" id="cmdk-input" placeholder="Search pages, policies, regulations…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
+    <input type="text" id="cmdk-input" placeholder="Search pages, policies, regulations…" data-i18n-placeholder="search.placeholder" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search" data-i18n-aria-label="search.label">
     <kbd>Esc</kbd>
   </div>
-  <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></ul>
+  <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results" data-i18n-aria-label="search.results"></ul>
 </dialog>
 
 <!-- New policy request drawer -->
@@ -347,45 +464,45 @@
   <form id="request-form" novalidate>
     <header class="drawer-head">
       <div>
-        <h2 id="req-title">New policy request</h2>
-        <p>Starts a new document at the <strong>Drafted</strong> stage.</p>
+        <h2 id="req-title" data-i18n="req.new">New policy request</h2>
+        <p id="req-sub">Starts a new document at the Drafted stage.</p>
       </div>
-      <button class="icon-btn" type="button" data-action="close-request" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <button class="icon-btn" type="button" data-action="close-request" aria-label="Close" data-i18n-aria-label="common.close"><svg class="ic"><use href="#i-x"/></svg></button>
     </header>
     <div class="drawer-body">
       <div class="form-row">
-        <label for="req-titlefield">Policy title</label>
-        <input id="req-titlefield" name="title" type="text" required maxlength="120" placeholder="e.g. SOP Pengelolaan Aset Kantor" aria-describedby="req-title-err">
-        <p class="field-error" id="req-title-err" hidden>Enter a title for the policy.</p>
+        <label for="req-titlefield" data-i18n="req.titleLabel">Policy title</label>
+        <input id="req-titlefield" name="title" type="text" required maxlength="120" placeholder="e.g. SOP Pengelolaan Aset Kantor" data-i18n-placeholder="req.titlePh" aria-describedby="req-title-err">
+        <p class="field-error" id="req-title-err" hidden data-i18n="req.titleErr">Enter a title for the policy.</p>
       </div>
       <div class="form-grid">
         <div class="form-row">
-          <label for="req-type">Document type</label>
-          <select id="req-type" name="type"><option>Policy</option><option selected>SOP</option><option>WI</option><option>Guideline</option><option>Memo</option><option>SK</option></select>
+          <label for="req-type" data-i18n="req.type">Document type</label>
+          <select id="req-type" name="type" data-options="type-form"></select>
         </div>
         <div class="form-row">
-          <label for="req-fn">Function</label>
-          <select id="req-fn" name="fn"><option>HR</option><option>Finance</option><option>GA</option><option>IT</option></select>
+          <label for="req-fn" data-i18n="col.function">Function</label>
+          <select id="req-fn" name="fn" data-options="dept-form"></select>
         </div>
       </div>
       <div class="form-grid">
         <div class="form-row">
-          <label for="req-pic">PIC</label>
-          <input id="req-pic" name="pic" type="text" maxlength="40" placeholder="Person in charge">
+          <label for="req-pic" data-i18n="col.pic">PIC</label>
+          <input id="req-pic" name="pic" type="text" maxlength="40" placeholder="Person in charge" data-i18n-placeholder="req.picPh">
         </div>
         <div class="form-row">
-          <label for="req-pillar">Pillar</label>
-          <select id="req-pillar" name="pillar"><option>Governance &amp; Strategy</option><option>Digitalization</option><option>Awareness Program</option></select>
+          <label for="req-pillar" data-i18n="req.pillar">Pillar</label>
+          <select id="req-pillar" name="pillar" data-options="pillar"></select>
         </div>
       </div>
       <div class="form-row">
-        <label for="req-reason">Reason for the request</label>
-        <textarea id="req-reason" name="reason" rows="4" maxlength="500" placeholder="What changed, and why does this policy need to be written or updated?"></textarea>
+        <label for="req-reason" data-i18n="req.reason">Reason for the request</label>
+        <textarea id="req-reason" name="reason" rows="4" maxlength="500" placeholder="What changed, and why does this policy need to be written or updated?" data-i18n-placeholder="req.reasonPh"></textarea>
       </div>
     </div>
     <footer class="drawer-foot">
-      <button class="btn btn-ghost" type="button" data-action="close-request">Cancel</button>
-      <button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-check"/></svg>Submit request</button>
+      <button class="btn btn-ghost" type="button" data-action="close-request" data-i18n="common.cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="req.submit">Submit request</span></button>
     </footer>
   </form>
 </dialog>
