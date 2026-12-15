@@ -111,15 +111,12 @@
     </nav>
 
     <div class="sidebar-foot">
-      <div class="user">
-        <span class="avatar avatar-navy" aria-hidden="true">HA</span>
-        <span class="user-text"><span class="user-name" data-i18n="user.name">HR Admin</span><span class="user-role" id="role-label">HR department</span></span>
-      </div>
-      <fieldset class="role-switch">
-        <legend data-i18n="role.viewAs">View as</legend>
-        <label><input type="radio" name="role" value="hr" checked><span data-i18n="role.hr">HR</span></label>
-        <label><input type="radio" name="role" value="employee"><span data-i18n="role.employee">Employee</span></label>
-      </fieldset>
+      <button class="user user-btn" type="button" data-action="open-profile" aria-haspopup="true" aria-controls="profile-menu">
+        <span class="avatar avatar-navy" id="side-avatar" aria-hidden="true">HA</span>
+        <span class="user-text"><span class="user-name" id="side-name">HR Admin</span><span class="user-role" id="role-label">HR department</span></span>
+        <svg class="ic ic-sm user-btn-ic" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg>
+        <span class="sr-only" data-i18n="acct.open">Open account menu</span>
+      </button>
     </div>
   </aside>
   <div class="scrim" data-action="close-sidebar" hidden></div>
@@ -165,7 +162,26 @@
             <ul class="notif-list" id="notif-list"></ul>
           </div>
         </div>
-        <span class="avatar" aria-hidden="true">HA</span>
+        <div class="menu-wrap">
+          <button class="profile-btn" type="button" id="profile-btn" data-menu="profile-menu" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu">
+            <span class="avatar" id="top-avatar" aria-hidden="true">HA</span>
+            <svg class="ic ic-xs profile-caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <span class="sr-only" id="profile-btn-label">Account: HR Admin</span>
+          </button>
+          <div class="popover popover-profile" id="profile-menu" hidden>
+            <div class="profile-head">
+              <span class="avatar avatar-navy avatar-lg" id="pm-avatar" aria-hidden="true">HA</span>
+              <div class="profile-text">
+                <p class="profile-name" id="pm-name">HR Admin</p>
+                <p class="profile-title" id="pm-title">HR department</p>
+              </div>
+            </div>
+            <p class="profile-access" id="pm-access"></p>
+            <p class="popover-title profile-switch-title"><span data-i18n="acct.switch">Switch account</span><span class="badge badge-demo" data-i18n="acct.demo">Demo</span></p>
+            <ul class="choice-list" id="acct-list" role="group" aria-label="Switch account" data-i18n-aria-label="acct.switch"></ul>
+            <p class="popover-note" data-i18n="acct.note">These are sample accounts. There's no real sign-in yet, so switching only changes what this page shows.</p>
+          </div>
+        </div>
       </div>
     </header>
 

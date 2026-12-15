@@ -25,6 +25,20 @@ window.CP_DATA = {
     org: "Emtek Group · HR"
   },
 
+  /* Demo accounts -------------------------------------------------------- */
+  // There is no real sign-in yet. These sample people can be picked from the
+  // profile menu (top right) to see the page as HR or as an employee.
+  // role: "hr" sees everything; "employee" sees published policies only.
+  demoUsers: [
+    { id: "hr-admin", initials: "HA", role: "hr",
+      name: { en: "HR Admin", id: "Admin HR" },
+      title: { en: "HR department", id: "Departemen HR" } },
+    { id: "hr-officer", initials: "DL", role: "hr", name: "Dewi Lestari",
+      title: { en: "Policy officer · HR", id: "Staf kebijakan · HR" } },
+    { id: "employee", initials: "BS", role: "employee", name: "Budi Santoso",
+      title: { en: "Employee · Finance", id: "Karyawan · Keuangan" } }
+  ],
+
   /* A. Policy development ------------------------------------------------ */
   // Stage order is fixed: index 0 = Drafted … 4 = Publication. Keep five.
   stages: [
